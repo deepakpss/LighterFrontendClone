@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lighter — BTC/USD Perpetual</title>
+  <meta name="description" content="Lighter - Trade perpetuals with unmatched efficiency and security" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TOP NAVIGATION BAR
+═══════════════════════════════════════════════════════════════ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-left">
+    <a href="#" class="logo" id="logo">
+      <svg class="logo-icon" viewBox="0 0 20 20" fill="none"><polygon points="10,1 19,6 19,14 10,19 1,14 1,6" fill="#6B4FBB" stroke="#6B4FBB" stroke-width="0.5"/><text x="10" y="14" text-anchor="middle" font-size="9" fill="white" font-weight="700" font-family="Inter">L</text></svg>
+      <span class="logo-text">Lighter</span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#" class="nav-item nav-active" id="navTrade">Trade</a>
+      <a href="#" class="nav-item" id="navPortfolio">Portfolio</a>
+      <a href="#" class="nav-item" id="navPools">Public Pools</a>
+      <a href="#" class="nav-item" id="navStaking">Staking</a>
+      <a href="#" class="nav-item has-arrow" id="navTools">Tools <svg class="caret" viewBox="0 0 8 5"><path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></a>
+      <a href="#" class="nav-item has-arrow" id="navMore">More <svg class="caret" viewBox="0 0 8 5"><path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></a>
+    </nav>
+  </div>
+  <div class="topbar-right">
+    <div class="block-badge" id="blockBadge">
+      <span class="block-pulse"></span>
+      <svg viewBox="0 0 16 16" width="11" height="11" fill="none"><rect x="2" y="2" width="12" height="12" rx="1.5" stroke="#4B5563" stroke-width="1.2"/><rect x="5" y="5" width="6" height="6" rx="0.5" fill="#4B5563"/></svg>
+      <span class="block-label">Block</span>
+      <span class="block-num" id="blockNum">258350394</span>
+      <svg class="block-chain" viewBox="0 0 14 14" width="11" height="11" fill="none"><circle cx="4" cy="7" r="2.5" stroke="#4B5563" stroke-width="1.2"/><circle cx="10" cy="7" r="2.5" stroke="#4B5563" stroke-width="1.2"/><line x1="6.5" y1="7" x2="7.5" y2="7" stroke="#4B5563" stroke-width="1.2"/></svg>
+    </div>
+    <button class="icon-btn" id="btnSettings" title="Settings">
+      <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><circle cx="8" cy="8" r="2.5" stroke="#6B7280" stroke-width="1.2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="#6B7280" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="btnNotif" title="Notifications">
+      <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M8 2a5 5 0 0 0-5 5v3l-1 1h12l-1-1V7a5 5 0 0 0-5-5Z" stroke="#6B7280" stroke-width="1.2"/><path d="M6.5 13a1.5 1.5 0 0 0 3 0" stroke="#6B7280" stroke-width="1.2"/></svg>
+    </button>
+    <button class="icon-btn" id="btnAccount" title="Account">
+      <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><circle cx="8" cy="5.5" r="2.5" stroke="#6B7280" stroke-width="1.2"/><path d="M2 14c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="#6B7280" stroke-width="1.2"/></svg>
+    </button>
+    <button class="connect-wallet-btn" id="connectWalletBtn">Connect Wallet</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MARKET TICKER STRIP
+═══════════════════════════════════════════════════════════════ -->
+<div class="ticker-strip" id="tickerStrip">
+  <div class="ticker-scroll" id="tickerScroll">
+    <div class="ticker-item ticker-active" id="tickBTC" data-pair="BTC">
+      <span class="ticker-coin-dot" style="background:#F7931A"></span>
+      <span class="ticker-sym">BTC</span>
+      <span class="ticker-price" id="tp-BTC">61,312.8</span>
+      <span class="ticker-chg negative" id="tc-BTC">-3.07%</span>
+    </div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item" id="tickLIT" data-pair="LIT">
+      <span class="ticker-coin-dot" style="background:#7C3AED"></span>
+      <span class="ticker-sym">LIT/USDC</span>
+      <span class="ticker-price" id="tp-LIT">1.5481</span>
+      <span class="ticker-chg negative" id="tc-LIT">-1.34%</span>
+    </div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item" id="tickXAG" data-pair="XAG">
+      <span class="ticker-coin-dot" style="background:#9CA3AF"></span>
+      <span class="ticker-sym">XAG</span>
+      <span class="ticker-price" id="tp-XAG">65.9316</span>
+      <span class="ticker-chg negative" id="tc-XAG">-4.11%</span>
+    </div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item" id="tickETH" data-pair="ETH">
+      <span class="ticker-coin-dot" style="background:#627EEA"></span>
+      <span class="ticker-sym">ETH</span>
+      <span class="ticker-price" id="tp-ETH">1,640.93</span>
+      <span class="ticker-chg negative" id="tc-ETH">-2.97%</span>
+    </div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item" id="tickZTC" data-pair="ZTC">
+      <span class="ticker-coin-dot" style="background:#22C55E"></span>
+      <span class="ticker-sym">ZTC</span>
+      <span class="ticker-price" id="tp-ZTC">464.168</span>
+      <span class="ticker-chg positive" id="tc-ZTC">+4.21%</span>
+    </div>
+    <div class="ticker-divider"></div>
+    <div class="ticker-item" id="tickHYPE" data-pair="HYPE">
+      <span class="ticker-coin-dot" style="background:#3B82F6"></span>
+      <span class="ticker-sym">HYPE</span>
+      <span class="ticker-price" id="tp-HYPE">58.8181</span>
+      <span class="ticker-chg negative" id="tc-HYPE">-7.66%</span>
+    </div>
+  </div>
+  <div class="ticker-right-controls">
+    <span class="ticker-ctrl-link" id="fundingLink">Funding</span>
+    <span class="ticker-ctrl-sep">|</span>
+    <span class="ticker-ctrl-link" id="detailsLink">Details</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MAIN CONTENT WRAPPER
+═══════════════════════════════════════════════════════════════ -->
+<div class="workspace" id="workspace">
+
+  <!-- ─── LEFT DRAWING TOOLBAR ─── -->
+  <aside class="draw-toolbar" id="drawToolbar">
+    <button class="dtool active" id="dt-cursor" title="Cursor (V)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M4 2l8 5.5-4.5.8L5.2 12 4 2Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="dtool" id="dt-cross" title="Crosshair (C)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.1"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.1"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.1"/></svg>
+    </button>
+    <div class="dtool-sep"></div>
+    <button class="dtool" id="dt-trend" title="Trend Line (L)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><line x1="2" y1="13" x2="13" y2="3" stroke="currentColor" stroke-width="1.2"/><circle cx="2" cy="13" r="1.5" fill="currentColor"/><circle cx="13" cy="3" r="1.5" fill="currentColor"/></svg>
+    </button>
+    <button class="dtool" id="dt-ray" title="Ray (R)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><line x1="2" y1="13" x2="14" y2="3" stroke="currentColor" stroke-width="1.2"/><circle cx="2" cy="13" r="1.5" fill="currentColor"/></svg>
+    </button>
+    <button class="dtool" id="dt-hline" title="Horizontal Line (H)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2"/><circle cx="2" cy="8" r="1.5" fill="currentColor"/><line x1="2" y1="5" x2="2" y2="11" stroke="currentColor" stroke-width="1" stroke-dasharray="2,1"/></svg>
+    </button>
+    <button class="dtool" id="dt-rect" title="Rectangle (Shift+R)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><rect x="3" y="4" width="10" height="8" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+    <button class="dtool" id="dt-fib" title="Fibonacci Retracement (F)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><line x1="2" y1="4" x2="14" y2="4" stroke="currentColor" stroke-width="1"/><line x1="2" y1="7.5" x2="14" y2="7.5" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,1.5"/><line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="1"/><text x="1" y="6.5" font-size="4" fill="currentColor" font-family="monospace">0</text><text x="1" y="10" font-size="4" fill="currentColor" font-family="monospace">.5</text><text x="1" y="14.5" font-size="4" fill="currentColor" font-family="monospace">1</text></svg>
+    </button>
+    <div class="dtool-sep"></div>
+    <button class="dtool" id="dt-brush" title="Brush">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M10 2l4 4-6 6a2 2 0 0 1-2.8-2.8L10 2Z" stroke="currentColor" stroke-width="1.1"/><path d="M4 12c0 1.5-1 2-1 2s1.5-.5 2-2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+    </button>
+    <button class="dtool" id="dt-text" title="Text (T)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><text x="2" y="13" font-size="11" fill="currentColor" font-family="serif" font-weight="700">T</text></svg>
+    </button>
+    <div class="dtool-sep"></div>
+    <button class="dtool" id="dt-ruler" title="Price Range (Alt+Y)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.1"/><line x1="5" y1="2" x2="11" y2="2" stroke="currentColor" stroke-width="1.1"/><line x1="5" y1="14" x2="11" y2="14" stroke="currentColor" stroke-width="1.1"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="currentColor" stroke-width="0.8"/><line x1="5.5" y1="10" x2="10.5" y2="10" stroke="currentColor" stroke-width="0.8"/></svg>
+    </button>
+    <button class="dtool" id="dt-magnet" title="Magnet Mode (M)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M4 2v6a4 4 0 0 0 8 0V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="4" y1="2" x2="6.5" y2="2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="9.5" y1="2" x2="12" y2="2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="dtool" id="dt-lock" title="Lock Drawing (Alt+L)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><rect x="4" y="8" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M6 8V5.5a2 2 0 0 1 4 0V8" stroke="currentColor" stroke-width="1.1"/></svg>
+    </button>
+    <div class="dtool-sep"></div>
+    <button class="dtool" id="dt-delete" title="Remove Selected (Del)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </button>
+    <div class="dtool-sep"></div>
+    <div class="dtool-logo" id="tvWatermark">
+      <svg viewBox="0 0 28 16" width="28" height="16" fill="none"><text x="1" y="12" font-size="11" font-weight="800" fill="#3B82F6" font-family="Inter">TV</text></svg>
+    </div>
+  </aside>
+
+  <!-- ─── CENTER: CHART PANEL ─── -->
+  <div class="chart-panel" id="chartPanel">
+
+    <!-- Asset Pair Header -->
+    <div class="pair-header" id="pairHeader">
+      <div class="pair-identity">
+        <div class="pair-icon-wrap">
+          <svg class="pair-coin-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#F7931A"/><text x="10" y="14.5" text-anchor="middle" font-size="10" fill="white" font-weight="700" font-family="Arial">₿</text></svg>
+        </div>
+        <div class="pair-name-group">
+          <span class="pair-name">BTC</span>
+          <span class="pair-interval-badge" id="pairInterval">50x</span>
+        </div>
+      </div>
+      <div class="pair-stats-row">
+        <div class="pair-stat" id="ps-mark">
+          <span class="ps-label">Mark Price</span>
+          <span class="ps-val" id="markPrice">61,306.6</span>
+        </div>
+        <div class="pair-stat" id="ps-index">
+          <span class="ps-label">Index Price</span>
+          <span class="ps-val" id="indexPrice">61,317.0</span>
+        </div>
+        <div class="pair-stat" id="ps-change">
+          <span class="ps-label">24h Change</span>
+          <span class="ps-val negative" id="change24h">-3.87%</span>
+        </div>
+        <div class="pair-stat" id="ps-vol">
+          <span class="ps-label">24h Volume</span>
+          <span class="ps-val" id="vol24h">$743.85M</span>
+        </div>
+        <div class="pair-stat" id="ps-oi">
+          <span class="ps-label">Open Interest</span>
+          <span class="ps-val" id="openInterest">$184.45M</span>
+        </div>
+        <div class="pair-stat" id="ps-fund">
+          <span class="ps-label">1hr Funding</span>
+          <span class="ps-val positive" id="funding1h">0.0012%</span>
+        </div>
+        <div class="pair-stat" id="ps-nextfund">
+          <span class="ps-label">Next Funding</span>
+          <span class="ps-val" id="nextFunding">07:52</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart Toolbar Row -->
+    <div class="chart-toolbar" id="chartToolbar">
+      <div class="tf-group" id="tfGroup">
+        <button class="tf-btn" id="tf1m">1m</button>
+        <button class="tf-btn" id="tf5m">5m</button>
+        <button class="tf-btn" id="tf15m">15m</button>
+        <button class="tf-btn" id="tf1h">1h</button>
+        <button class="tf-btn" id="tf4h">4h</button>
+        <button class="tf-btn" id="tf1d">1D</button>
+        <button class="tf-btn" id="tf1w">1W</button>
+        <button class="tf-btn" id="tf1mo">1M</button>
+        <button class="tf-btn tf-more" id="tfMore">More ▾</button>
+      </div>
+      <div class="chart-toolbar-actions">
+        <button class="chart-tb-btn" id="btnCompare">⟳</button>
+        <button class="chart-tb-btn" id="btnIndicators">⊕</button>
+        <button class="chart-tb-btn chart-elements-btn" id="btnChartElements">
+          <svg viewBox="0 0 14 14" width="11" height="11" fill="none"><rect x="1" y="3" width="12" height="2" rx="1" fill="currentColor"/><rect x="1" y="6.5" width="8" height="2" rx="1" fill="currentColor"/><rect x="1" y="10" width="10" height="2" rx="1" fill="currentColor"/></svg>
+          Chart Elements
+        </button>
+      </div>
+      <div class="chart-view-tabs" id="chartViewTabs">
+        <button class="view-tab view-tab-active" id="viewTV">TradingView</button>
+        <button class="view-tab" id="viewOrig">Original</button>
+        <button class="view-tab" id="viewDepth">Depth</button>
+      </div>
+      <div class="chart-toolbar-right">
+        <button class="chart-tb-btn" id="btnGridToggle">⊟</button>
+        <button class="chart-tb-btn" id="btnFullscreen">⤢</button>
+      </div>
+    </div>
+
+    <!-- OHLC Info Row -->
+    <div class="ohlc-row" id="ohlcRow">
+      <span class="ohlc-pair-label">BTC · 1 · Lighter ···</span>
+      <span class="ohlc-lbl">O</span><span class="ohlc-v" id="ohlcO">61,278.4</span>
+      <span class="ohlc-lbl">H</span><span class="ohlc-v green" id="ohlcH">61,312.0</span>
+      <span class="ohlc-lbl">L</span><span class="ohlc-v red" id="ohlcL">61,271.2</span>
+      <span class="ohlc-lbl">C</span><span class="ohlc-v" id="ohlcC">61,304.5</span>
+      <div class="ohlc-actions">
+        <button class="ohlc-act-btn" id="ohlcMove">⊹</button>
+        <button class="ohlc-act-btn" id="ohlcEdit">✎</button>
+      </div>
+    </div>
+
+    <!-- CANVAS CHART -->
+    <div class="chart-canvas-container" id="chartContainer">
+      <canvas id="mainChart"></canvas>
+      <!-- Price axis -->
+      <div class="chart-price-axis" id="priceAxis"></div>
+      <!-- Time axis -->
+      <div class="chart-time-axis" id="timeAxis"></div>
+      <!-- Current price label on axis -->
+      <div class="current-price-tag" id="currentPriceTag">61,304.5</div>
+    </div>
+  </div>
+
+  <!-- ─── RIGHT PANEL: ORDER BOOK + TRADING ─── -->
+  <aside class="right-panel" id="rightPanel">
+
+    <!-- ORDER BOOK SECTION -->
+    <div class="ob-section" id="obSection">
+
+      <!-- Tabs: Order Book | Trades -->
+      <div class="ob-tabs-row" id="obTabsRow">
+        <div class="ob-tabs">
+          <button class="ob-tab ob-tab-active" id="obTabBook">Order Book</button>
+          <button class="ob-tab" id="obTabTrades">Trades</button>
+          <button class="ob-tab-menu" id="obTabMenu">⋮</button>
+        </div>
+        <div class="ob-view-btns">
+          <button class="ob-view active" id="obViewBoth" title="Both sides">
+            <span class="ovb-icon both">
+              <span class="ovb-r"></span><span class="ovb-g"></span>
+            </span>
+          </button>
+          <button class="ob-view" id="obViewSell" title="Sells only">
+            <span class="ovb-icon sells"><span class="ovb-r full"></span></span>
+          </button>
+          <button class="ob-view" id="obViewBuy" title="Buys only">
+            <span class="ovb-icon buys"><span class="ovb-g full"></span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Market | Limit | Advanced tabs (for order book header) -->
+      <div class="ob-sub-tabs" id="obSubTabs">
+        <button class="ob-sub-tab" id="mktTab">Market</button>
+        <button class="ob-sub-tab ob-sub-active" id="limTab">Limit</button>
+        <button class="ob-sub-tab" id="advTab">Advanced ▾</button>
+      </div>
+
+      <!-- Pair selector row -->
+      <div class="ob-pair-row" id="obPairRow">
+        <div class="ob-pair-sel" id="obPairSel">
+          <span class="ob-pair-sym">BTC ▾</span>
+          <span class="ob-pair-price" id="obPairPrice">▾ 0.001</span>
+        </div>
+      </div>
+
+      <!-- Column headers -->
+      <div class="ob-col-hdr" id="obColHdr">
+        <span class="ob-ch price-col">Price</span>
+        <span class="ob-ch size-col">Size [BTC]</span>
+        <span class="ob-ch total-col">Total</span>
+      </div>
+
+      <!-- Asks container -->
+      <div class="ob-asks-wrap" id="obAsksWrap">
+        <div class="ob-book-asks" id="obBookAsks"></div>
+      </div>
+
+      <!-- Mid Price Row -->
+      <div class="ob-mid-row" id="obMidRow">
+        <span class="ob-mid-price" id="obMidPrice">61,304</span>
+        <div class="ob-spread-info">
+          <span class="ob-spread-abs" id="obSpreadAbs">8</span>
+          <span class="ob-spread-pct" id="obSpreadPct">Spread: 0.008%</span>
+        </div>
+      </div>
+
+      <!-- Bids container -->
+      <div class="ob-bids-wrap" id="obBidsWrap">
+        <div class="ob-book-bids" id="obBookBids"></div>
+      </div>
+
+      <!-- Distance / Avg row -->
+      <div class="ob-distance-row" id="obDistanceRow">
+        <div class="ob-dist-item">
+          <span class="ob-dist-lbl">Distance from mid</span>
+          <span class="ob-dist-val" id="distFromMid">0.1791%</span>
+        </div>
+        <div class="ob-dist-item">
+          <span class="ob-dist-lbl">Avg. Price</span>
+          <span class="ob-dist-val" id="avgPrice">61,271.8</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRADING PANEL -->
+    <div class="trade-panel" id="tradePanel">
+
+      <!-- Market/Limit/Advanced tabs -->
+      <div class="tp-order-tabs" id="tpOrderTabs">
+        <button class="tp-ot" id="tpMarket">Market</button>
+        <button class="tp-ot tp-ot-active" id="tpLimit">Limit</button>
+        <button class="tp-ot" id="tpAdvanced">Advanced ▾</button>
+      </div>
+
+      <!-- Buy / Sell toggle -->
+      <div class="buy-sell-row" id="buySellRow">
+        <button class="buy-btn buy-active" id="buyLongBtn">Buy / Long</button>
+        <button class="sell-btn" id="sellShortBtn">Sell / Short</button>
+      </div>
+
+      <!-- Body -->
+      <div class="tp-body" id="tpBody">
+
+        <div class="tp-avail-row">
+          <span class="tp-avail-lbl">Available to Trade</span>
+          <span class="tp-avail-val">—</span>
+        </div>
+
+        <div class="tp-section-hdr">Position</div>
+
+        <!-- Limit Price -->
+        <div class="tp-field-group" id="limitPriceGroup">
+          <label class="tp-field-lbl" for="limitPriceInput">Limit Price</label>
+          <div class="tp-field-wrap">
+            <input type="text" id="limitPriceInput" class="tp-input" value="61,251.9" autocomplete="off" />
+            <span class="tp-field-badge">Mkt</span>
+          </div>
+        </div>
+
+        <!-- Amount -->
+        <div class="tp-field-group" id="amountGroup">
+          <label class="tp-field-lbl" for="amountInput">Amount</label>
+          <div class="tp-field-wrap">
+            <input type="text" id="amountInput" class="tp-input" value="0.00" autocomplete="off" />
+            <span class="tp-field-badge tp-field-badge-drop" id="amtCurrBadge">USD ▾</span>
+          </div>
+        </div>
+
+        <!-- Percentage slider -->
+        <div class="tp-slider-row" id="tpSliderRow">
+          <div class="tp-slider-track">
+            <input type="range" id="pctSlider" class="tp-slider" min="0" max="100" value="0" step="1" />
+            <div class="tp-slider-dots">
+              <span class="tp-sdot" data-pct="0"></span>
+              <span class="tp-sdot" data-pct="25"></span>
+              <span class="tp-sdot" data-pct="50"></span>
+              <span class="tp-sdot" data-pct="75"></span>
+              <span class="tp-sdot" data-pct="100"></span>
+            </div>
+          </div>
+          <div class="tp-slider-labels">
+            <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+          </div>
+        </div>
+
+        <!-- TP/SL + Reduce Only -->
+        <div class="tp-toggles-row" id="tpTogglesRow">
+          <div class="tp-toggle-item">
+            <span class="tp-toggle-lbl">TP / SL</span>
+          </div>
+          <div class="tp-toggle-item">
+            <span class="tp-toggle-lbl tp-toggle-link">Reduce Only</span>
+          </div>
+        </div>
+
+        <!-- Advanced collapse -->
+        <div class="tp-advanced-toggle" id="tpAdvancedToggle">
+          <span>Advanced</span>
+          <svg viewBox="0 0 10 6" width="10" height="6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+
+        <!-- Connect Wallet CTA -->
+        <button class="connect-to-trade-btn" id="connectToTradeBtn">Connect Wallet to Trade</button>
+
+        <!-- Order Details -->
+        <div class="order-details-section" id="orderDetailsSection">
+          <div class="od-row"><span class="od-lbl">Maximum Order Value</span><span class="od-val">—</span></div>
+          <div class="od-row"><span class="od-lbl">Order Size</span><span class="od-val">—</span></div>
+          <div class="od-row"><span class="od-lbl">Order Value</span><span class="od-val">—</span></div>
+          <div class="od-row"><span class="od-lbl">Limit Price</span><span class="od-val" id="odLimitPrice">61,251.9</span></div>
+          <div class="od-row"><span class="od-lbl">Est. Liq. Price</span><span class="od-val green" id="odLiqPrice">$0.00</span></div>
+          <div class="od-row"><span class="od-lbl">Position Margin</span><span class="od-val">—</span></div>
+          <div class="od-row od-fees-row">
+            <span class="od-lbl">SL/TP Slippage</span>
+            <div class="od-fees-wrap">
+              <span class="od-val">Max: 1%</span>
+              <svg class="od-info-icon" viewBox="0 0 12 12" width="10" height="10" fill="none"><circle cx="6" cy="6" r="5" stroke="#4B5563" stroke-width="1"/><text x="6" y="9.5" text-anchor="middle" font-size="7" fill="#6B7280" font-weight="600">i</text></svg>
+            </div>
+          </div>
+          <div class="od-row">
+            <span class="od-lbl">Fees</span>
+            <div class="od-fees-wrap">
+              <span class="od-val">Taker: 0% | Maker: 0%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BOTTOM PANEL
+═══════════════════════════════════════════════════════════════ -->
+<div class="bottom-panel" id="bottomPanel">
+  <div class="bottom-tabs-row" id="bottomTabsRow">
+    <button class="bottom-tab bottom-tab-active" id="btPos">Positions</button>
+    <button class="bottom-tab" id="btAssets">Assets</button>
+    <button class="bottom-tab" id="btOrders">Open Orders</button>
+    <button class="bottom-tab" id="btTWAP">TWAP</button>
+    <button class="bottom-tab" id="btHistory">Order History</button>
+    <button class="bottom-tab" id="btTrades">Trade History</button>
+    <button class="bottom-tab" id="btFunding">Funding History</button>
+  </div>
+  <div class="bottom-content" id="bottomContent">
+    <p class="bottom-empty">Please <a href="#" class="bottom-connect-link" id="bottomConnectLink">connect your wallet</a>.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     STATUS BAR
+═══════════════════════════════════════════════════════════════ -->
+<footer class="status-bar" id="statusBar">
+  <div class="sb-left">
+    <span class="sb-dot green-dot"></span>
+    <span class="sb-text">LINK / MAINNET</span>
+    <span class="sb-sep">|</span>
+    <span class="sb-dot red-dot"></span>
+    <span class="sb-text red-text">I WALLET NOT CONNECTED</span>
+  </div>
+  <div class="sb-right">
+    <span class="sb-markets">⊕ OPEN MARKETS</span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     NOTIFICATION POPUP
+═══════════════════════════════════════════════════════════════ -->
+<div class="notif-popup" id="notifPopup">
+  <div class="notif-popup-hdr">
+    <span class="notif-popup-title">Account</span>
+    <button class="notif-popup-close" id="notifClose">✕</button>
+  </div>
+  <div class="notif-popup-body">
+    <div class="notif-entry">
+      <span class="notif-entry-type">Perp.</span>
+      <div class="notif-entry-content">
+        <strong>Leverage Update</strong>
+        <p>Leverage increased to 10x on $RKL8 and $C1RS</p>
+      </div>
+    </div>
+    <div class="notif-entry notif-entry-dim">
+      <span class="notif-entry-type">Perp.</span>
+      <div class="notif-entry-content">
+        <p>Leverage increased to 10x on ...</p>
+      </div>
+    </div>
+  </div>
+  <div class="notif-popup-ftr">
+    <span class="notif-nav">⟨  1/2  ⟩</span>
+    <span class="notif-docs">DOCS ↗</span>
+    <button class="got-it-btn" id="gotItBtn">Got it!</button>
+  </div>
+</div>
+
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
